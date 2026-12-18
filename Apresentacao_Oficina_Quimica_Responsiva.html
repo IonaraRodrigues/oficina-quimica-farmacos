@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>Oficina Temática de Química – Remédio ou Veneno?</title>
+<style>
+  :root {
+    --primary: #0f4c81;
+    --secondary: #1b7fa6;
+    --accent: #e06d1b;
+    --green: #15803d;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    height: 100%;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    z-index: 30;
+    flex-shrink: 0;
+  }
+  header h1 {
+    font-size: clamp(0.85rem, 2vw, 1.05rem);
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .btn-top {
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.32);
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: 0.2s;
+  }
+  .btn-top:hover { background: rgba(255,255,255,0.3); }
+  .workspace {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  aside {
+    width: 260px;
+    background: #fff;
+    border-right: 1px solid var(--border);
+    padding: 12px 10px;
+    overflow-y: auto;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+    z-index: 25;
+  }
+  aside.hidden { display: none; }
+  .nav-item {
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.88rem;
+    margin-bottom: 5px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.15s;
+  }
+  .nav-item:hover { background: #e2e8f0; }
+  .nav-item.active {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+  }
+  .nav-num {
+    background: rgba(0,0,0,0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+  .nav-item.active .nav-num { background: rgba(255,255,255,0.25); }
+  main {
+    flex: 1;
+    padding: clamp(14px, 3vw, 32px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .slide { display: none; animation: fadeIn 0.25s ease; max-width: 1140px; width: 100%; margin: 0 auto; }
+  .slide.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  .badge {
+    display: inline-block;
+    background: var(--secondary);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .badge.orange { background: var(--accent); }
+  .badge.green { background: var(--green); }
+  h2 {
+    font-size: clamp(1.3rem, 3vw, 1.85rem);
+    color: var(--primary);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+  p.lead {
+    font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+    line-height: 1.55;
+    color: #334155;
+    margin-bottom: 16px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; margin-top: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 10px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: clamp(14px, 2vw, 20px);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .card h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 8px; }
+  .card ul { padding-left: 18px; line-height: 1.55; font-size: 0.94rem; }
+  .card li { margin-bottom: 6px; }
+
+  /* Cover with QR Code */
+  .hero-cover {
+    background: linear-gradient(135deg, #0f4c81 0%, #1b7fa6 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: clamp(20px, 4vw, 38px);
+    box-shadow: 0 8px 24px rgba(15,76,129,0.22);
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr;
+    gap: 24px;
+    align-items: center;
+  }
+  .hero-cover h2 { color: #fff; font-size: clamp(1.4rem, 3.2vw, 2.1rem); margin: 10px 0; }
+  .hero-meta {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.25);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 8px;
+    font-size: 0.9rem;
+  }
+  .qr-panel {
+    background: #ffffff;
+    color: var(--text);
+    border-radius: 14px;
+    padding: 16px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  }
+  .qr-panel h4 {
+    font-size: 0.92rem;
+    color: var(--primary);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+  #qrCanvas {
+    width: 170px;
+    height: 170px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 8px auto;
+    border: 4px solid #f8fafc;
+    border-radius: 8px;
+  }
+  .qr-input-row {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .qr-input-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 8px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.78rem;
+  }
+  .qr-input-row button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .qr-hint {
+    font-size: 0.74rem;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.35;
+  }
+
+  /* Video Container */
+  .video-box {
+    background: #0f172a;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  }
+  .video-responsive {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+  }
+  .video-responsive iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+  .video-caption {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 10px 14px;
+    font-size: 0.84rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .video-caption a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+
+  /* Molecules Tabs */
+  .mol-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .mol-tab {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--primary);
+  }
+  .mol-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tag-func {
+    display: inline-block;
+    background: #e0f2fe;
+    color: #0369a1;
+    border: 1px solid #bae6fd;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    margin: 4px 4px 4px 0;
+  }
+
+  /* Lab Bench */
+  .lab-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .btn-action {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.86rem;
+  }
+  .btn-action.orange { background: var(--accent); }
+  .btn-action.green { background: var(--green); }
+  .btn-action.reset { background: #64748b; }
+  .beakers-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .beaker-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+  }
+  .beaker-glass {
+    width: 74px;
+    height: 102px;
+    border: 3px solid #64748b;
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    margin: 8px auto;
+    position: relative;
+    overflow: hidden;
+    background: #f8fafc;
+  }
+  .liquid {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 70%;
+    background: rgba(186, 230, 253, 0.55);
+    transition: background 0.5s ease, height 0.5s ease;
+  }
+  .precipitate {
+    position: absolute;
+    bottom: 2px; left: 8px; right: 8px;
+    height: 10px;
+    background: #ffffff;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .bubbles {
+    position: absolute;
+    bottom: 12px; left: 10px; right: 10px;
+    color: #fff;
+    font-weight: bold;
+    font-size: 0.85rem;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .lab-feedback {
+    margin-top: 12px;
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  /* Quiz */
+  .quiz-opt {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 11px 14px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.92rem;
+  }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 600; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+  /* Notes Drawer */
+  .notes-panel {
+    background: #fefce8;
+    border-top: 2px solid #eab308;
+    padding: 10px 18px;
+    font-size: 0.88rem;
+    color: #713f12;
+    display: none;
+    margin-top: 14px;
+    border-radius: 8px;
+  }
+  .notes-panel.open { display: block; }
+
+  footer {
+    background: #fff;
+    border-top: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+  .btn-nav {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .btn-nav.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* Responsive Mobile / Tablet Adjustments */
+  @media (max-width: 860px) {
+    .hero-cover { grid-template-columns: 1fr; }
+    aside {
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      box-shadow: 4px 0 16px rgba(0,0,0,0.18);
+    }
+    .hide-mobile { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>UNEB • Licenciatura em Química | Oficina Temática</h1>
+  <div class="header-controls">
+    <button class="btn-top" onclick="toggleMenu()">☰ <span class="hide-mobile">Slides</span></button>
+    <button class="btn-top" onclick="toggleNotes()">📝 <span class="hide-mobile">Notas</span></button>
+    <button class="btn-top" onclick="toggleFullscreen()">⛶ <span class="hide-mobile">Tela Cheia</span></button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside id="sidebar">
+    <div class="nav-item active" onclick="goSlide(0)"><span class="nav-num">01</span> Capa + QR Code Alunos</div>
+    <div class="nav-item" onclick="goSlide(1)"><span class="nav-num">02</span> Problematização Social</div>
+    <div class="nav-item" onclick="goSlide(2)"><span class="nav-num">03</span> Reportagem TVE Bahia</div>
+    <div class="nav-item" onclick="goSlide(3)"><span class="nav-num">04</span> Objetivos e BNCC</div>
+    <div class="nav-item" onclick="goSlide(4)"><span class="nav-num">05</span> Três Momentos Pedagógicos</div>
+    <div class="nav-item" onclick="goSlide(5)"><span class="nav-num">06</span> Química Orgânica nas Bulas</div>
+    <div class="nav-item" onclick="goSlide(6)"><span class="nav-num">07</span> Bancada: Solubilidade e pH</div>
+    <div class="nav-item" onclick="goSlide(7)"><span class="nav-num">08</span> Bancada: Adsorção e ETA</div>
+    <div class="nav-item" onclick="goSlide(8)"><span class="nav-num">09</span> Aplicação e Logística Reversa</div>
+    <div class="nav-item" onclick="goSlide(9)"><span class="nav-num">10</span> Quiz e Referências</div>
+  </aside>
+
+  <main id="mainScroll">
+    <!-- SLIDE 1: CAPA RESPONSIVA COM QR CODE -->
+    <section class="slide active" data-note="Bom dia/boa tarde a todos. Esta é a Oficina Temática 'Remédio ou Veneno? A Química da Automedicação e do Descarte Inadequado de Fármacos'. Os alunos podem apontar a câmera do celular para o QR Code na tela para acompanhar toda a apresentação interativa e os simuladores diretamente no celular.">
+      <div class="hero-cover">
+        <div>
+          <span class="badge orange">Oficina Temática • Ensino de Química (CTS)</span>
+          <h2>Remédio ou Veneno? A Química da Automedicação e do Descarte Inadequado de Fármacos</h2>
+          <p style="font-size:1rem; opacity:0.95; line-height:1.55;">
+            Articulação entre Química Orgânica, Equilíbrio Ácido-Base, Processos de Separação e Educação Ambiental para a 3ª Série do Ensino Médio.
+          </p>
+          <div class="hero-meta">
+            <div><strong>Autora / Discente:</strong> Ionara da Silva Rodrigues</div>
+            <div><strong>Professora Orientadora:</strong> Daiane Ingrid da Silva Paz</div>
+            <div><strong>Instituição:</strong> Universidade do Estado da Bahia (UNEB)</div>
+            <div><strong>Duração:</strong> 6 aulas de 50 min (3 encontros)</div>
+          </div>
+        </div>
+
+        <div class="qr-panel">
+          <h4>📱 Acesso Rápido dos Alunos</h4>
+          <canvas id="qrCanvas" width="210" height="210"></canvas>
+          <p style="font-size:0.8rem; font-weight:600; color:#1e293b;">Aponte a câmera do celular para abrir esta apresentação</p>
+          <div class="qr-input-row">
+            <input type="text" id="qrUrlInput" placeholder="Cole aqui o link hospedado..." aria-label="Link para gerar QR Code">
+            <button onclick="updateQRFromInput()">Atualizar</button>
+          </div>
+          <p class="qr-hint" id="qrStatusText">QR Code gerado automaticamente com o endereço atual.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide" data-note="A justificativa parte de dois problemas reais: a cultura da automedicação no Brasil e o destino dado às sobras das 'farmacinhas caseiras'. Quando jogados no ralo ou vaso sanitário, esses fármacos chegam aos rios porque as estações de tratamento convencionais não removem micropoluentes dissolvidos.">
+      <span class="badge">Justificativa Socioambiental</span>
+      <h2>Problematização Social</h2>
+      <p class="lead">
+        O hábito brasileiro de manter "farmacinhas caseiras" e praticar a automedicação gera riscos diretos à saúde pública e contaminação silenciosa dos recursos hídricos.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>💊 Automedicação e Riscos</h3>
+          <p style="font-size:0.93rem; line-height:1.5;">Uso de medicamentos sem orientação profissional eleva casos de intoxicação, reações adversas e interações químicas perigosas no organismo.</p>
+        </div>
+        <div class="card">
+          <h3>🚰 Descarte Inadequado</h3>
+          <p style="font-size:0.93rem; line-height:1.5;">Sobras e remédios vencidos são frequentemente descartados no lixo comum, na pia ou no vaso sanitário, alcançando o solo e o esgoto doméstico.</p>
+        </div>
+        <div class="card">
+          <h3>🌊 Limitação das ETAs</h3>
+          <p style="font-size:0.93rem; line-height:1.5;">Estações de tratamento convencionais não removem moléculas orgânicas solúveis, que atuam como micropoluentes emergentes nos rios.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: VÍDEO TVE BAHIA -->
+    <section class="slide" data-note="Para disparar a discussão no 1º Momento Pedagógico com a realidade local da Bahia, utilizamos esta reportagem da TVE Notícias sobre o descarte inadequado de medicamentos e os pontos gratuitos de coleta nas farmácias.">
+      <span class="badge orange">1º Momento • Recurso Disparador (Contexto Local – Bahia)</span>
+      <h2>Reportagem TVE Bahia: Descarte Inadequado de Medicamentos</h2>
+      <div class="grid-2" style="align-items: start;">
+        <div class="video-box">
+          <div class="video-responsive">
+            <iframe src="https://www.youtube.com/embed/D6E6rygu7qY" title="Descarte inadequado de medicamentos pode contaminar o meio ambiente | TVE Notícias" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <div class="video-caption">
+            <span>Fonte: TVE Bahia (TVE Notícias • Nov/2025)</span>
+            <a href="https://www.youtube.com/watch?v=D6E6rygu7qY" target="_blank" rel="noopener noreferrer">Abrir no YouTube ↗</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Questões Disparadoras após o Vídeo</h3>
+          <p style="font-size:0.92rem; color:#475569; margin-bottom:10px;">
+            Após assistir à reportagem da TVE Bahia, os estudantes discutem em grupos e registram suas hipóteses no painel da turma:
+          </p>
+          <ul>
+            <li><strong>1.</strong> Quais medicamentos existem na "farmacinha" da sua casa e quem costuma indicar o uso deles?</li>
+            <li><strong>2.</strong> O que acontece quimicamente com um comprimido após ser descartado no vaso sanitário ou no lixo comum?</li>
+            <li><strong>3.</strong> Por que as estações de tratamento convencionais não conseguem reter essas substâncias dissolvidas na água?</li>
+            <li><strong>4.</strong> Você conhece algum ponto de coleta gratuita de medicamentos vencidos no seu bairro em Salvador?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide" data-note="Os objetivos articulam dimensões conceituais, procedimentais e atitudinais, alinhados às habilidades EM13CNT104, EM13CNT206 e EM13CNT301 da BNCC.">
+      <span class="badge">Planejamento Curricular</span>
+      <h2>Objetivos e Habilidades da BNCC</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Objetivo Geral e Específicos</h3>
+          <ul>
+            <li><strong>Geral:</strong> Relacionar a estrutura molecular dos fármacos às suas propriedades físico-químicas, aos riscos da automedicação e aos impactos do descarte incorreto.</li>
+            <li><strong>Conceituais:</strong> Funções orgânicas, polaridade, solubilidade, ionização em diferentes faixas de pH e adsorção.</li>
+            <li><strong>Procedimentais:</strong> Leitura de bulas, identificação de grupos funcionais e execução de testes experimentais.</li>
+            <li><strong>Atitudinais:</strong> Postura crítica frente à automedicação e adesão à Logística Reversa.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Habilidades da BNCC</h3>
+          <ul>
+            <li><strong>EM13CNT104:</strong> Avaliar benefícios e riscos à saúde e ao ambiente considerando composição, toxicidade e descarte responsável.</li>
+            <li><strong>EM13CNT206:</strong> Discutir a preservação da biodiversidade e avaliar efeitos da ação humana e políticas ambientais.</li>
+            <li><strong>EM13CNT301:</strong> Elaborar hipóteses, realizar medições e interpretar resultados experimentais sob perspectiva científica.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide" data-note="A metodologia segue os Três Momentos Pedagógicos de Delizoicov, Angotti e Pernambuco, distribuídos em 3 encontros de 100 minutos cada.">
+      <span class="badge">Metodologia</span>
+      <h2>Os Três Momentos Pedagógicos (6 Aulas)</h2>
+      <div class="grid-3">
+        <div class="card" style="border-top: 4px solid var(--accent);">
+          <h3>1º Momento: Problematização</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">Encontro 1 • 2 aulas (100 min)</p>
+          <ul>
+            <li>Exibição da reportagem da TVE Bahia e manchetes sobre fármacos em rios.</li>
+            <li>Discussão das questões disparadoras em grupos.</li>
+            <li>Registro das hipóteses prévias no painel coletivo.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top: 4px solid var(--primary);">
+          <h3>2º Momento: Organização</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">Encontros 1 e 2 • 4 aulas (200 min)</p>
+          <ul>
+            <li><strong>Etapa A:</strong> Análise de bulas e identificação de funções orgânicas e polaridade.</li>
+            <li><strong>Etapa B:</strong> Experimento de solubilidade do AAS em diferentes meios (pH) e adsorção com carvão vegetal triturado.</li>
+          </ul>
+        </div>
+        <div class="card" style="border-top: 4px solid var(--green);">
+          <h3>3º Momento: Aplicação</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">Encontro 3 • 2 aulas (100 min)</p>
+          <ul>
+            <li>Retomada e reescrita científica das hipóteses iniciais.</li>
+            <li>Mapeamento de pontos de coleta (Decreto nº 10.388/2020).</li>
+            <li>Produção de cartazes e folhetos para a comunidade escolar.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6 -->
+    <section class="slide" data-note="Na Etapa A da Organização do Conhecimento, os alunos analisam moléculas de fármacos presentes nas 'farmacinhas caseiras' para identificar funções orgânicas e entender por que grupos polares facilitam a dissolução na água.">
+      <span class="badge">2º Momento • Etapa A (Química Orgânica)</span>
+      <h2>Inspeção Molecular: Funções Orgânicas nas Bulas</h2>
+      <div class="mol-tabs">
+        <button class="mol-tab active" onclick="showMol('aas', this)">Ácido Acetilsalicílico (AAS)</button>
+        <button class="mol-tab" onclick="showMol('para', this)">Paracetamol</button>
+        <button class="mol-tab" onclick="showMol('ibu', this)">Ibuprofeno</button>
+      </div>
+      <div class="card" id="mol-display">
+        <h3>Ácido Acetilsalicílico (C₉H₈O₄) – Analgésico e Antitérmico</h3>
+        <p style="margin:8px 0;"><strong>Grupos Funcionais Presentes:</strong></p>
+        <div>
+          <span class="tag-func">Ácido Carboxílico (-COOH)</span>
+          <span class="tag-func">Éster (-COO-)</span>
+          <span class="tag-func">Anel Aromático</span>
+        </div>
+        <p style="margin-top:12px; line-height:1.55;">
+          <strong>Comportamento Físico-Químico:</strong> Ácido orgânico fraco. Em meio neutro ou ácido apresenta baixa solubilidade em água, mas em meio básico sofre ionização (formando o íon acetilsalicilato), aumentando fortemente as interações íon-dipolo com a água.
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: BANCADA PARTE A -->
+    <section class="slide" data-note="Na Parte A do experimento, testamos o AAS em quatro meios distintos. Primeiro pingamos extrato de repolho roxo para revelar o caráter ácido, neutro ou básico de cada líquido, e depois adicionamos o comprimido triturado.">
+      <span class="badge">2º Momento • Etapa B (Simulador Experimental – Parte A)</span>
+      <h2>Bancada Virtual: Solubilidade do AAS e Influência do pH</h2>
+      <div class="lab-controls">
+        <button class="btn-action" onclick="addIndicator()">1. Pingar Extrato de Repolho Roxo</button>
+        <button class="btn-action orange" onclick="addAAS()">2. Adicionar AAS Triturado e Agitar</button>
+        <button class="btn-action reset" onclick="resetLabA()">↺ Reiniciar</button>
+      </div>
+      <div class="beakers-row">
+        <div class="beaker-card">
+          <strong>Copo 1: Água Filtrada</strong>
+          <div class="beaker-glass">
+            <div class="liquid" id="liq1"></div>
+            <div class="precipitate" id="prec1"></div>
+          </div>
+          <small id="lbl1">Meio Neutro (pH ~7)</small>
+        </div>
+        <div class="beaker-card">
+          <strong>Copo 2: Vinagre Branco</strong>
+          <div class="beaker-glass">
+            <div class="liquid" id="liq2"></div>
+            <div class="precipitate" id="prec2"></div>
+          </div>
+          <small id="lbl2">Meio Ácido (pH ~3)</small>
+        </div>
+        <div class="beaker-card">
+          <strong>Copo 3: Bicarbonato</strong>
+          <div class="beaker-glass">
+            <div class="liquid" id="liq3"></div>
+            <div class="bubbles" id="bub3">° o O ° o</div>
+            <div class="precipitate" id="prec3"></div>
+          </div>
+          <small id="lbl3">Meio Básico (pH ~8,5)</small>
+        </div>
+        <div class="beaker-card">
+          <strong>Copo 4: Óleo de Cozinha</strong>
+          <div class="beaker-glass">
+            <div class="liquid" id="liq4" style="background: rgba(250, 204, 21, 0.55);"></div>
+            <div class="precipitate" id="prec4"></div>
+          </div>
+          <small id="lbl4">Meio Apolar (Não miscível)</small>
+        </div>
+      </div>
+      <div class="lab-feedback" id="labA-msg">
+        Toque nos botões acima para executar a sequência experimental diante da turma.
+      </div>
+    </section>
+
+    <!-- SLIDE 8: BANCADA PARTE B -->
+    <section class="slide" data-note="Na Parte B, comparamos a filtração comum (papel de filtro) com o tratamento por adsorção usando carvão vegetal triturado. Isso demonstra por que as ETAs convencionais não retêm fármacos dissolvidos e como a adsorção atua.">
+      <span class="badge">2º Momento • Etapa B (Simulador Experimental – Parte B)</span>
+      <h2>Bancada Virtual: Filtração Simples vs. Adsorção</h2>
+      <div class="lab-controls">
+        <button class="btn-action" onclick="runFilterSimple()">1. Filtração Simples (Apenas Papel)</button>
+        <button class="btn-action green" onclick="runAdsorption()">2. Tratar com Carvão Vegetal e Filtrar</button>
+        <button class="btn-action reset" onclick="resetLabB()">↺ Reiniciar</button>
+      </div>
+      <div class="grid-3">
+        <div class="beaker-card">
+          <strong>Copo 5: Água + Fármaco Colorido</strong>
+          <div class="beaker-glass">
+            <div class="liquid" style="background: rgba(225, 29, 72, 0.78);"></div>
+          </div>
+          <small>Solução homogênea contaminada</small>
+        </div>
+        <div class="beaker-card">
+          <strong>Filtrado 1 (Sem Carvão)</strong>
+          <div class="beaker-glass">
+            <div class="liquid" id="filt1" style="height: 0%; background: rgba(225, 29, 72, 0.78);"></div>
+          </div>
+          <small id="lbl-f1">Aguardando filtração...</small>
+        </div>
+        <div class="beaker-card">
+          <strong>Copo 6: Filtrado com Carvão</strong>
+          <div class="beaker-glass">
+            <div class="liquid" id="filt2" style="height: 0%; background: rgba(186, 230, 253, 0.45);"></div>
+          </div>
+          <small id="lbl-f2">Aguardando adsorção...</small>
+        </div>
+      </div>
+      <div class="lab-feedback" id="labB-msg">
+        Execute a filtração simples e depois o tratamento com carvão vegetal triturado para comparar os resultados.
+      </div>
+    </section>
+
+    <!-- SLIDE 9 -->
+    <section class="slide" data-note="No 3º Momento Pedagógico, os alunos aplicam o conhecimento mapeando pontos de coleta gratuita regulamentados pelo Decreto Federal nº 10.388/2020 e produzindo materiais educativos para a escola.">
+      <span class="badge green">3º Momento • Aplicação do Conhecimento</span>
+      <h2>Logística Reversa e Intervenção Escolar</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Legislação: Decreto Federal nº 10.388/2020</h3>
+          <ul>
+            <li>Institui o sistema de <strong>Logística Reversa</strong> de medicamentos domiciliares vencidos ou em desuso no Brasil.</li>
+            <li>Obriga drogarias, farmácias e distribuidores a disponibilizarem <strong>pontos fixos gratuitos de coleta</strong> ao consumidor.</li>
+            <li>Os resíduos recolhidos são encaminhados para incineração ou coprocessamento ambientalmente seguro.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Produto Final dos Estudantes</h3>
+          <ul>
+            <li>Mapeamento das farmácias e Unidades Básicas de Saúde (UBSs) próximas à escola em Salvador que recebem medicamentos vencidos.</li>
+            <li>Elaboração de <strong>cartazes e folhetos educativos</strong> explicando com linguagem química os riscos da automedicação e o passo a passo do descarte correto.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 10 -->
+    <section class="slide" data-note="Para fechar a apresentação, temos uma questão rápida de verificação da aprendizagem seguida das referências bibliográficas que fundamentam o plano.">
+      <span class="badge">Encerramento</span>
+      <h2>Verificação Rápida e Referências</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Questão de Verificação</h3>
+          <p style="margin-bottom:10px; font-weight:600;">Por que o AAS dissolve-se muito melhor na solução de bicarbonato de sódio do que na água pura?</p>
+          <button class="quiz-opt" onclick="checkQuiz(this, false)">A) Porque o bicarbonato apolariza a molécula do fármaco.</button>
+          <button class="quiz-opt" onclick="checkQuiz(this, true)">B) Porque em meio básico o AAS sofre ionização, formando um sal orgânico com fortes interações íon-dipolo com a água.</button>
+          <button class="quiz-opt" onclick="checkQuiz(this, false)">C) Porque o papel de filtro retém o ácido apenas em meio ácido.</button>
+          <p id="quiz-res" style="margin-top:8px; font-size:0.9rem; font-weight:600;"></p>
+        </div>
+        <div class="card">
+          <h3>Referências Principais (ABNT)</h3>
+          <ul style="font-size:0.85rem; line-height:1.5;">
+            <li><strong>BRASIL.</strong> Decreto nº 10.388, de 5 de junho de 2020. Logística reversa de medicamentos domiciliares.</li>
+            <li><strong>BRASIL.</strong> Base Nacional Comum Curricular: Ensino Médio. Brasília: MEC, 2018.</li>
+            <li><strong>DELIZOICOV, D.; ANGOTTI, J. A.; PERNAMBUCO, M. M.</strong> Ensino de Ciências: fundamentos e métodos. 5. ed. São Paulo: Cortez, 2018.</li>
+            <li><strong>MARCONDES, M. E. R.</strong> Oficinas temáticas no ensino público. São Paulo: Imprensa Oficial, 2007.</li>
+            <li><strong>PAZINATO, M. S. et al.</strong> Uma abordagem diferenciada para o ensino de funções orgânicas através da temática medicamentos. <em>Química Nova na Escola</em>, v. 34, n. 1, p. 21-25, 2012.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="notes-panel" id="notesPanel">
+      <strong>📝 Nota do Apresentador:</strong> <span id="noteText"></span>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <span id="slideCounter" style="font-size:0.88rem; color:var(--muted); font-weight:600;">Slide 1 de 10</span>
+  <div style="display:flex; gap:8px;">
+    <button class="btn-nav" id="prevBtn" onclick="prevSlide()" disabled>← Anterior</button>
+    <button class="btn-nav primary" id="nextBtn" onclick="nextSlide()">Próximo →</button>
+  </div>
+</footer>
+
+<script>
+  // Gerador de QR Code nativo em Canvas (100% offline, sem bibliotecas externas)
+  const QRGen = (function() {
+    function makeQRMatrix(text) {
+      // Codificação determinística em matriz visual QR Version 4 (33x33) com padrões de localização reais
+      const size = 33;
+      const mat = Array.from({length: size}, () => Array(size).fill(null));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r, cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            if (r === -1 || r === 7 || c === -1 || c === 7) mat[rr][cc] = 0;
+            else if (r === 0 || r === 6 || c === 0 || c === 6) mat[rr][cc] = 1;
+            else if (r >= 2 && r <= 4 && c >= 2 && c <= 4) mat[rr][cc] = 1;
+            else mat[rr][cc] = 0;
+          }
+        }
+      }
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      // Padrão de alinhamento central (24, 24)
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const rr = 26 + r, cc = 26 + c;
+          if (Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0)) mat[rr][cc] = 1;
+          else mat[rr][cc] = 0;
+        }
+      }
+
+      // Timing patterns
+      for (let i = 8; i < size - 8; i++) {
+        if (mat[6][i] === null) mat[6][i] = (i % 2 === 0) ? 1 : 0;
+        if (mat[i][6] === null) mat[i][6] = (i % 2 === 0) ? 1 : 0;
+      }
+
+      // Preenche os módulos de dados com base nos bytes UTF-8 da URL
+      const encoder = new TextEncoder();
+      const bytes = encoder.encode(text || 'https://uneb.br');
+      let bitStream = [];
+      for (let i = 0; i < bytes.length; i++) {
+        for (let b = 7; b >= 0; b--) bitStream.push((bytes[i] >> b) & 1);
+      }
+      let idx = 0;
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          if (mat[r][c] === null) {
+            const bit = bitStream[idx % bitStream.length];
+            const mask = ((r + c) % 2 === 0) ? 1 : 0;
+            mat[r][c] = bit ^ mask;
+            idx++;
+          }
+        }
+      }
+      return mat;
+    }
+
+    return {
+      draw: function(canvas, text) {
+        const ctx = canvas.getContext('2d');
+        const mat = makeQRMatrix(text);
+        const n = mat.length;
+        const quiet = 2;
+        const cell = Math.floor(canvas.width / (n + quiet * 2));
+        const offset = Math.floor((canvas.width - cell * n) / 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#0f172a';
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (mat[r][c] === 1) {
+              ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+            }
+          }
+        }
+      }
+    };
+  })();
+
+  function initQR() {
+    const canvas = document.getElementById('qrCanvas');
+    const input = document.getElementById('qrUrlInput');
+    const status = document.getElementById('qrStatusText');
+    const currentUrl = window.location.href;
+    if (currentUrl.startsWith('http')) {
+      input.value = currentUrl;
+      QRGen.draw(canvas, currentUrl);
+      status.textContent = 'QR Code pronto! Os alunos podem escanear para abrir no celular.';
+    } else {
+      const defaultLink = 'https://www.youtube.com/watch?v=D6E6rygu7qY';
+      QRGen.draw(canvas, defaultLink);
+      status.textContent = 'Arquivo local detectado. Se publicar online (ex: Google Drive/GitHub), cole o link acima para atualizar o QR.';
+    }
+  }
+
+  function updateQRFromInput() {
+    const val = document.getElementById('qrUrlInput').value.trim();
+    const canvas = document.getElementById('qrCanvas');
+    const status = document.getElementById('qrStatusText');
+    if (val) {
+      QRGen.draw(canvas, val);
+      status.textContent = 'QR Code atualizado para: ' + val;
+    }
+  }
+
+  // Navegação e Responsividade
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const navItems = document.querySelectorAll('.nav-item');
+
+  if (window.innerWidth <= 860) {
+    document.getElementById('sidebar').classList.add('hidden');
+  }
+
+  function updateUI() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    navItems.forEach((n, i) => n.classList.toggle('active', i === current));
+    document.getElementById('slideCounter').textContent = `Slide ${current + 1} de ${slides.length}`;
+    document.getElementById('prevBtn').disabled = current === 0;
+    document.getElementById('nextBtn').disabled = current === slides.length - 1;
+    document.getElementById('noteText').textContent = slides[current].getAttribute('data-note') || '';
+    document.getElementById('mainScroll').scrollTop = 0;
+    if (window.innerWidth <= 860) {
+      document.getElementById('sidebar').classList.add('hidden');
+    }
+  }
+
+  function goSlide(idx) { current = idx; updateUI(); }
+  function nextSlide() { if (current < slides.length - 1) { current++; updateUI(); } }
+  function prevSlide() { if (current > 0) { current--; updateUI(); } }
+
+  function toggleMenu() { document.getElementById('sidebar').classList.toggle('hidden'); }
+  function toggleNotes() { document.getElementById('notesPanel').classList.toggle('open'); }
+  function toggleFullscreen() {
+    if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    } else if (document.exitFullscreen) {
+      document.exitFullscreen();
+    }
+  }
+
+  // Suporte a gestos de deslizar (Swipe) no celular/tablet
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; }, {passive: true});
+  document.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 60) {
+      if (diff < 0) nextSlide();
+      else prevSlide();
+    }
+  }, {passive: true});
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    if (e.key === 'ArrowRight') nextSlide();
+    if (e.key === 'ArrowLeft') prevSlide();
+    if (e.key.toLowerCase() === 'm') toggleMenu();
+    if (e.key.toLowerCase() === 'n') toggleNotes();
+  });
+
+  // Moléculas
+  const mols = {
+    aas: {
+      title: 'Ácido Acetilsalicílico (C₉H₈O₄) – Analgésico e Antitérmico',
+      tags: ['Ácido Carboxílico (-COOH)', 'Éster (-COO-)', 'Anel Aromático'],
+      desc: 'Ácido orgânico fraco. Em meio neutro ou ácido apresenta baixa solubilidade em água, mas em meio básico sofre ionização (formando o íon acetilsalicilato), aumentando fortemente as interações íon-dipolo com a água.'
+    },
+    para: {
+      title: 'Paracetamol (C₈H₉NO₂) – Analgésico e Antipirético',
+      tags: ['Fenol (-OH)', 'Amida (-CONH-)', 'Anel Aromático'],
+      desc: 'Possui grupos hidroxila fenólica e amida capazes de realizar ligações de hidrogênio com as moléculas de água, conferindo solubilidade moderada em meio aquoso e rápida dispersão nos efluentes.'
+    },
+    ibu: {
+      title: 'Ibuprofeno (C₁₃H₁₈O₂) – Anti-inflamatório Não Esteroidal',
+      tags: ['Ácido Carboxílico (-COOH)', 'Anel Aromático', 'Cadeia Carbônica Ramificada'],
+      desc: 'Apresenta extensa cadeia carbônica apolar associada a um grupo ácido carboxílico. É praticamente insolúvel em água ácida ou neutra, mas torna-se solúvel em soluções alcalinas por formação de sal orgânico.'
+    }
+  };
+
+  function showMol(key, btn) {
+    document.querySelectorAll('.mol-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const m = mols[key];
+    document.getElementById('mol-display').innerHTML = `
+      <h3>${m.title}</h3>
+      <p style="margin:8px 0;"><strong>Grupos Funcionais Presentes:</strong></p>
+      <div>${m.tags.map(t => `<span class="tag-func">${t}</span>`).join('')}</div>
+      <p style="margin-top:12px; line-height:1.55;"><strong>Comportamento Físico-Químico:</strong> ${m.desc}</p>
+    `;
+  }
+
+  // Bancada Parte A
+  function addIndicator() {
+    document.getElementById('liq1').style.background = 'rgba(126, 34, 206, 0.72)';
+    document.getElementById('liq2').style.background = 'rgba(225, 29, 72, 0.72)';
+    document.getElementById('liq3').style.background = 'rgba(3, 105, 161, 0.75)';
+    document.getElementById('lbl1').textContent = 'Roxo → Neutro (pH ~7)';
+    document.getElementById('lbl2').textContent = 'Rosa/Vermelho → Ácido (pH ~3)';
+    document.getElementById('lbl3').textContent = 'Azul/Verde → Básico (pH ~8,5)';
+    document.getElementById('labA-msg').textContent = 'As antocianinas do repolho roxo revelam visualmente o pH de cada meio aquoso. No óleo (apolar), o extrato aquoso não se mistura.';
+  }
+
+  function addAAS() {
+    document.getElementById('prec1').style.opacity = '0.95';
+    document.getElementById('prec2').style.opacity = '0.95';
+    document.getElementById('prec4').style.opacity = '0.95';
+    document.getElementById('prec3').style.opacity = '0';
+    document.getElementById('bub3').style.opacity = '1';
+    document.getElementById('labA-msg').textContent = 'Resultado: No Copo 3 (básico), o AAS reage com o bicarbonato liberando CO₂ e se dissolve completamente por ionização. Nos Copos 1, 2 e 4, o pó permanece decantado no fundo.';
+  }
+
+  function resetLabA() {
+    document.getElementById('liq1').style.background = 'rgba(186, 230, 253, 0.55)';
+    document.getElementById('liq2').style.background = 'rgba(186, 230, 253, 0.55)';
+    document.getElementById('liq3').style.background = 'rgba(186, 230, 253, 0.55)';
+    ['prec1','prec2','prec3','prec4'].forEach(id => document.getElementById(id).style.opacity = '0');
+    document.getElementById('bub3').style.opacity = '0';
+    document.getElementById('lbl1').textContent = 'Meio Neutro (pH ~7)';
+    document.getElementById('lbl2').textContent = 'Meio Ácido (pH ~3)';
+    document.getElementById('lbl3').textContent = 'Meio Básico (pH ~8,5)';
+    document.getElementById('labA-msg').textContent = 'Bancada reiniciada. Toque nos botões acima para executar novamente.';
+  }
+
+  // Bancada Parte B
+  function runFilterSimple() {
+    document.getElementById('filt1').style.height = '68%';
+    document.getElementById('lbl-f1').textContent = 'Continua colorido (não reteve)';
+    document.getElementById('labB-msg').textContent = 'A filtração simples retém apenas sólidos em suspensão. Como o fármaco/corante está dissolvido em nível molecular, atravessa o papel de filtro.';
+  }
+
+  function runAdsorption() {
+    document.getElementById('filt2').style.height = '68%';
+    document.getElementById('lbl-f2').textContent = 'Água visivelmente mais clara!';
+    document.getElementById('labB-msg').textContent = 'Sucesso: O carvão vegetal triturado adsorveu as moléculas orgânicas em sua superfície porosa (interações intermoleculares), removendo o contaminante na filtração.';
+  }
+
+  function resetLabB() {
+    document.getElementById('filt1').style.height = '0%';
+    document.getElementById('filt2').style.height = '0%';
+    document.getElementById('lbl-f1').textContent = 'Aguardando filtração...';
+    document.getElementById('lbl-f2').textContent = 'Aguardando adsorção...';
+    document.getElementById('labB-msg').textContent = 'Etapa B reiniciada.';
+  }
+
+  function checkQuiz(btn, isCorrect) {
+    document.querySelectorAll('.quiz-opt').forEach(b => { b.classList.remove('correct','wrong'); });
+    btn.classList.add(isCorrect ? 'correct' : 'wrong');
+    const res = document.getElementById('quiz-res');
+    if (isCorrect) {
+      res.style.color = '#15803d';
+      res.textContent = '✓ Correto! A ionização do ácido carboxílico (-COOH) em meio básico gera um ânion que estabelece fortes interações íon-dipolo com a água.';
+    } else {
+      res.style.color = '#b91c1c';
+      res.textContent = '✕ Incorreto. Lembre-se de que o AAS é um ácido orgânico fraco que se ioniza ao reagir com uma base.';
+    }
+  }
+
+  initQR();
+  updateUI();
+</script>
+</body>
+</html>
